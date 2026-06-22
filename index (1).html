@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amina Batool — Software Engineer &amp; Front-End Developer</title>
+<meta name="description" content="Amina Batool is a Software Engineering student and Front-End / WordPress Developer based in Faisalabad, Pakistan, building responsive, high-performance web applications with React.js, JavaScript, PHP and WordPress.">
+<meta name="keywords" content="Amina Batool, Front-End Developer, React Developer, WordPress Developer, Software Engineer, Faisalabad, Pakistan, PHP Laravel Developer">
+<meta name="author" content="Amina Batool">
+<meta property="og:title" content="Amina Batool — Software Engineer & Front-End Developer">
+<meta property="og:description" content="Building modern, responsive & user-centered web experiences.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d14;
+  --panel:#11151f;
+  --panel-2:#161b27;
+  --line:rgba(255,255,255,.08);
+  --text:#e7eaf0;
+  --muted:#8b93a7;
+  --teal:#5eead4;
+  --violet:#8b5cf6;
+  --amber:#f2b84b;
+  --grad: linear-gradient(120deg, var(--teal), var(--violet));
+  --radius: 14px;
+  --maxw: 1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:'';
+  position:fixed; inset:0;
+  background:
+    radial-gradient(circle at 15% 8%, rgba(139,92,246,.16), transparent 45%),
+    radial-gradient(circle at 88% 22%, rgba(94,234,212,.12), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(242,184,75,.06), transparent 45%);
+  pointer-events:none;
+  z-index:0;
+}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-.01em;}
+.mono{font-family:'JetBrains Mono',monospace;}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+section{padding:120px 0;position:relative;}
+@media(max-width:768px){ section{padding:80px 0;} }
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:.8rem; color:var(--teal);
+  letter-spacing:.02em; margin-bottom:14px;
+}
+.eyebrow::before{content:'//';color:var(--muted);}
+.sec-title{font-size:clamp(1.8rem,3.6vw,2.6rem); font-weight:700; margin-bottom:14px;}
+.sec-sub{color:var(--muted); max-width:620px; margin-bottom:56px; font-size:1.02rem;}
+
+/* ---------- Scroll progress ---------- */
+#progress{
+  position:fixed; top:0; left:0; height:3px; width:0%;
+  background:var(--grad); z-index:1000; transition:width .08s linear;
+}
+
+/* ---------- Loader ---------- */
+#loader{
+  position:fixed; inset:0; background:var(--bg); z-index:2000;
+  display:flex; align-items:center; justify-content:center;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#loader.hide{opacity:0; visibility:hidden;}
+.loader-code{font-family:'JetBrains Mono',monospace; color:var(--teal); font-size:1.05rem;}
+.loader-code .cursor{display:inline-block;width:8px;height:1.1em;background:var(--teal);margin-left:4px;animation:blink 1s steps(1) infinite;vertical-align:middle;}
+@keyframes blink{50%{opacity:0;}}
+
+/* ---------- Nav ---------- */
+nav{
+  position:fixed; top:0; width:100%; z-index:900;
+  background:rgba(10,13,20,.7); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{max-width:var(--maxw); margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between;}
+.brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.1rem;}
+.brand span{color:var(--teal);}
+.tabbar{display:flex; gap:4px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:4px;}
+.tabbar a{
+  font-family:'JetBrains Mono',monospace; font-size:.82rem; color:var(--muted);
+  padding:7px 14px; border-radius:8px; transition:.25s;
+}
+.tabbar a:hover{color:var(--text); background:var(--panel-2);}
+.nav-cta{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--grad); color:#06141f; font-weight:600; font-size:.88rem;
+  padding:9px 18px; border-radius:9px; transition:transform .25s, box-shadow .25s;
+}
+.nav-cta:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(94,234,212,.25);}
+.menu-toggle{display:none; background:none; border:none; color:var(--text); font-size:1.4rem; cursor:pointer;}
+@media(max-width:860px){
+  .tabbar{display:none;}
+  .nav-cta{display:none;}
+  .menu-toggle{display:block;}
+}
+#mobile-menu{
+  display:none; flex-direction:column; gap:2px; padding:10px 28px 18px;
+  border-top:1px solid var(--line);
+}
+#mobile-menu.open{display:flex;}
+#mobile-menu a{font-family:'JetBrains Mono',monospace; color:var(--muted); padding:10px 6px; font-size:.9rem;}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh; display:flex; align-items:center; padding-top:120px;}
+.hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center;}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+.hero-tag{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--panel); border:1px solid var(--line); border-radius:30px;
+  padding:7px 16px; font-size:.82rem; color:var(--muted); margin-bottom:24px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--teal); box-shadow:0 0 10px var(--teal); animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem); font-weight:700; line-height:1.12; margin-bottom:22px;}
+.hero h1 .gradient{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero p.lead{color:var(--muted); font-size:1.08rem; max-width:540px; margin-bottom:34px;}
+.btn-row{display:flex; gap:14px; flex-wrap:wrap;}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:.92rem;
+  padding:13px 24px; border-radius:10px; transition:.25s; cursor:pointer; border:1px solid transparent;
+}
+.btn-primary{background:var(--grad); color:#06141f;}
+.btn-primary:hover{transform:translateY(-3px); box-shadow:0 14px 28px rgba(94,234,212,.22);}
+.btn-outline{border:1px solid var(--line); color:var(--text); background:rgba(255,255,255,.02);}
+.btn-outline:hover{border-color:var(--teal); color:var(--teal); transform:translateY(-3px);}
+.btn-ghost{color:var(--muted);}
+.btn-ghost:hover{color:var(--text);}
+
+/* code window */
+.code-window{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  overflow:hidden; box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+}
+.code-window .bar{
+  display:flex; align-items:center; gap:8px; padding:12px 16px; background:var(--panel-2); border-bottom:1px solid var(--line);
+}
+.cdot{width:10px;height:10px;border-radius:50%;}
+.cdot.r{background:#ff5f57;} .cdot.y{background:#febc2e;} .cdot.g{background:#28c840;}
+.bar .fname{margin-left:10px; font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--muted);}
+.code-window pre{padding:22px 20px; font-family:'JetBrains Mono',monospace; font-size:.84rem; color:#cdd6e6; overflow-x:auto; min-height:260px;}
+.code-window .k{color:#c792ea;} .code-window .s{color:var(--teal);} .code-window .c{color:#6b7280;} .code-window .f{color:#82aaff;} .code-window .p{color:#f2b84b;}
+.type-cursor{display:inline-block;width:7px;height:1em;background:var(--teal);vertical-align:-2px;animation:blink 1s steps(1) infinite;}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+.reveal.in{opacity:1; transform:none;}
+
+/* ---------- About ---------- */
+.about-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:56px; align-items:start;}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;}}
+.facts{display:grid; gap:14px;}
+.fact{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px;}
+.fact .l{font-size:.74rem; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px;}
+.fact .v{font-weight:600; font-size:.96rem;}
+.about-grid p{color:#c4cad8; margin-bottom:16px; font-size:1rem;}
+
+/* ---------- Skills ---------- */
+.skill-cats{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:22px;}
+.skill-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px;}
+.skill-card h4{font-size:.95rem; margin-bottom:18px; display:flex; align-items:center; gap:8px;}
+.skill-card h4 .bar-icon{width:8px;height:8px;border-radius:2px;background:var(--grad);}
+.skill-row{margin-bottom:14px;}
+.skill-row:last-child{margin-bottom:0;}
+.skill-row .top{display:flex; justify-content:space-between; font-size:.82rem; margin-bottom:6px; color:#cdd6e6;}
+.skill-row .top span.pct{color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:.74rem;}
+.track{height:6px; background:var(--panel-2); border-radius:6px; overflow:hidden;}
+.fill{height:100%; width:0%; border-radius:6px; background:var(--grad); transition:width 1.4s cubic-bezier(.2,.8,.2,1);}
+
+/* ---------- Experience timeline ---------- */
+.timeline{position:relative; padding-left:32px; border-left:2px solid var(--line);}
+.tl-item{position:relative; padding-bottom:6px;}
+.tl-item::before{
+  content:''; position:absolute; left:-39px; top:4px; width:14px; height:14px; border-radius:50%;
+  background:var(--bg); border:3px solid var(--teal); box-shadow:0 0 0 4px rgba(94,234,212,.12);
+}
+.tl-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px 28px;}
+.tl-card .role{font-size:1.15rem; font-weight:700;}
+.tl-card .org{color:var(--teal); font-size:.92rem; margin:4px 0 2px;}
+.tl-card .when{font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--muted); margin-bottom:16px; display:inline-block;}
+.tl-card ul{list-style:none; display:grid; gap:9px;}
+.tl-card li{font-size:.92rem; color:#c4cad8; padding-left:20px; position:relative;}
+.tl-card li::before{content:'›'; position:absolute; left:0; color:var(--violet); font-weight:700;}
+
+/* ---------- Projects ---------- */
+.filter-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px;}
+.chip{
+  font-family:'JetBrains Mono',monospace; font-size:.8rem; padding:8px 16px; border-radius:30px;
+  border:1px solid var(--line); color:var(--muted); cursor:pointer; transition:.25s; background:transparent;
+}
+.chip.active{background:var(--grad); color:#06141f; border-color:transparent;}
+.proj-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:24px;}
+.proj-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px;
+  transition:.3s; display:flex; flex-direction:column; gap:14px;
+}
+.proj-card:hover{transform:translateY(-6px); border-color:rgba(94,234,212,.35); box-shadow:0 18px 40px -16px rgba(94,234,212,.18);}
+.proj-top{display:flex; justify-content:space-between; align-items:flex-start;}
+.proj-icon{width:42px;height:42px;border-radius:10px; background:var(--grad); display:flex; align-items:center; justify-content:center; font-weight:700; color:#06141f;}
+.proj-card h4{font-size:1.08rem;}
+.proj-card p.desc{color:var(--muted); font-size:.9rem;}
+.tags{display:flex; flex-wrap:wrap; gap:7px;}
+.tag{font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--teal); background:rgba(94,234,212,.08); padding:4px 9px; border-radius:6px;}
+.feat-list{list-style:none; display:grid; gap:6px;}
+.feat-list li{font-size:.84rem; color:#c4cad8; padding-left:16px; position:relative;}
+.feat-list li::before{content:'✓'; position:absolute; left:0; color:var(--teal); font-size:.78rem;}
+.proj-card.hidden{display:none;}
+
+/* ---------- Tic tac toe ---------- */
+.ttt-wrap{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;}
+@media(max-width:800px){.ttt-wrap{grid-template-columns:1fr;}}
+.ttt-board{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:300px; margin:0 auto;}
+.cell{
+  aspect-ratio:1; background:var(--panel-2); border:1px solid var(--line); border-radius:10px;
+  display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif;
+  font-size:2rem; font-weight:700; cursor:pointer; transition:.2s;
+}
+.cell:hover{border-color:var(--teal);}
+.cell.x{color:var(--teal);} .cell.o{color:var(--violet);}
+.ttt-status{font-family:'JetBrains Mono',monospace; color:var(--muted); margin:18px 0; text-align:center; min-height:20px;}
+.ttt-reset{display:block; margin:0 auto;}
+
+/* ---------- Achievements / Why hire ---------- */
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+@media(max-width:800px){.two-col{grid-template-columns:1fr;}}
+.pill-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px; display:flex; gap:16px; align-items:flex-start;}
+.pill-card .ic{width:38px;height:38px;border-radius:9px;background:rgba(94,234,212,.1); color:var(--teal); display:flex; align-items:center; justify-content:center; flex:none; font-weight:700;}
+.pill-card h5{font-size:.98rem; margin-bottom:4px;}
+.pill-card p{color:var(--muted); font-size:.86rem;}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:48px;}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+.contact-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px; margin-bottom:14px; display:flex; align-items:center; gap:16px; transition:.25s;}
+.contact-card:hover{border-color:var(--teal); transform:translateX(4px);}
+.contact-card .ic{width:40px;height:40px;border-radius:10px;background:var(--grad); display:flex; align-items:center; justify-content:center; color:#06141f; font-weight:700; flex:none;}
+.contact-card .l{font-size:.74rem; color:var(--muted); text-transform:uppercase;}
+.contact-card .v{font-weight:600; font-size:.94rem;}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block; font-size:.82rem; color:var(--muted); margin-bottom:7px;}
+.form-group input, .form-group textarea{
+  width:100%; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:13px 15px;
+  color:var(--text); font-family:'Inter',sans-serif; font-size:.92rem; outline:none; transition:.2s;
+}
+.form-group input:focus, .form-group textarea:focus{border-color:var(--teal); box-shadow:0 0 0 3px rgba(94,234,212,.1);}
+.form-group textarea{resize:vertical; min-height:120px;}
+#form-msg{font-size:.85rem; margin-top:10px; color:var(--teal);}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line); padding:48px 0 28px;}
+.foot-grid{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px;}
+.foot-grid .socials{display:flex; gap:14px;}
+.foot-grid .socials a{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--line); display:flex; align-items:center; justify-content:center; transition:.25s; font-size:.85rem;
+}
+.foot-grid .socials a:hover{border-color:var(--teal); color:var(--teal); transform:translateY(-3px);}
+.foot-note{color:var(--muted); font-size:.82rem; text-align:center; margin-top:30px;}
+
+::selection{background:var(--violet); color:#fff;}
+:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-code mono">const portfolio = loading()<span class="cursor"></span></div></div>
+<div id="progress"></div>
+
+<nav>
+  <div class="navbar">
+    <a href="#home" class="brand">Amina<span>.</span>Batool</a>
+    <div class="tabbar">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#achievements">achievements</a>
+      <a href="#contact">contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Hire Me →</a>
+    <button class="menu-toggle" id="menuBtn" aria-label="Toggle menu">☰</button>
+  </div>
+  <div id="mobile-menu">
+    <a href="#about">// about</a>
+    <a href="#skills">// skills</a>
+    <a href="#experience">// experience</a>
+    <a href="#projects">// projects</a>
+    <a href="#achievements">// achievements</a>
+    <a href="#contact">// contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-tag"><span class="dot"></span> Open to internships &amp; freelance projects</div>
+      <h1>Building Modern, <span class="gradient">Responsive</span> &amp; User-Centered Web Experiences</h1>
+      <p class="lead">Software Engineering student passionate about creating high-performance web applications using React.js, JavaScript, WordPress, PHP, and modern web technologies.</p>
+      <div class="btn-row">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="resume-amina-batool.pdf" download class="btn btn-outline">Download Resume</a>
+        <a href="#contact" class="btn btn-ghost">Contact Me →</a>
+      </div>
+    </div>
+    <div class="code-window reveal">
+      <div class="bar"><span class="cdot r"></span><span class="cdot y"></span><span class="cdot g"></span><span class="fname">developer.js</span></div>
+      <pre id="typecode"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">about</div>
+    <h2 class="sec-title reveal">Who I Am</h2>
+    <div class="about-grid">
+      <div class="facts reveal">
+        <div class="fact"><div class="l">Role</div><div class="v">Software Engineering Student · Front-End Developer · WordPress Developer</div></div>
+        <div class="fact"><div class="l">Location</div><div class="v">Faisalabad, Pakistan</div></div>
+        <div class="fact"><div class="l">Email</div><div class="v">aminabatoolofficial007@gmail.com</div></div>
+        <div class="fact"><div class="l">Focus</div><div class="v">React.js · WordPress · PHP/Laravel · MySQL</div></div>
+      </div>
+      <div class="reveal">
+        <p>I am a Software Engineering student with practical experience in Front-End Development, WordPress Development, and Full-Stack Web Applications. I enjoy transforming ideas into interactive digital experiences while focusing on performance, scalability, clean code, and exceptional user experiences.</p>
+        <p>I continuously learn new technologies and strive to build impactful digital solutions — from responsive websites and e-commerce stores to full-stack applications with real authentication and data persistence.</p>
+        <p>I'm currently looking for internships, freelance projects, and junior developer roles where I can keep growing as an engineer while delivering real value to teams and clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">skills</div>
+    <h2 class="sec-title reveal">Technical Toolkit</h2>
+    <p class="sec-sub reveal">The languages, frameworks and tools I use to ship clean, responsive, production-ready interfaces.</p>
+    <div class="skill-cats">
+
+      <div class="skill-card reveal">
+        <h4><span class="bar-icon"></span>Frontend</h4>
+        <div data-skills='[["HTML5",95],["CSS3",93],["JavaScript ES6+",88],["React.js",85],["Bootstrap",90],["Tailwind CSS",87],["jQuery",82],["AJAX",80]]'></div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h4><span class="bar-icon"></span>Backend</h4>
+        <div data-skills='[["PHP",80],["Laravel",75],["REST APIs",82]]'></div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h4><span class="bar-icon"></span>Database</h4>
+        <div data-skills='[["MySQL",80]]'></div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h4><span class="bar-icon"></span>CMS</h4>
+        <div data-skills='[["WordPress",90],["Elementor",85],["WooCommerce",80]]'></div>
+      </div>
+
+      <div class="skill-card reveal">
+        <h4><span class="bar-icon"></span>Tools</h4>
+        <div data-skills='[["Git",85],["GitHub",85],["VS Code",92],["Browser DevTools",88]]'></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">experience</div>
+    <h2 class="sec-title reveal">Work Experience</h2>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-card">
+          <div class="role">Web Development Trainee</div>
+          <div class="org">Corvit Systems, Faisalabad</div>
+          <span class="when">Feb 2025 – Jun 2025</span>
+          <ul>
+            <li>Built responsive web applications across desktop, tablet and mobile breakpoints</li>
+            <li>Developed modern user interfaces using React.js</li>
+            <li>Implemented CRUD operations for dynamic data-driven features</li>
+            <li>Integrated REST APIs to connect front-end interfaces with live data</li>
+            <li>Worked with PHP, Laravel, and MySQL on back-end functionality</li>
+            <li>Customized WordPress websites for client requirements</li>
+            <li>Collaborated in team-based development environments using Git/GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">projects</div>
+    <h2 class="sec-title reveal">Selected Work</h2>
+    <p class="sec-sub reveal">A mix of front-end apps, full-stack systems and WordPress builds — filter by stack below.</p>
+
+    <div class="filter-row reveal">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="react">React.js</button>
+      <button class="chip" data-filter="js">JavaScript</button>
+      <button class="chip" data-filter="wordpress">WordPress</button>
+      <button class="chip" data-filter="php">PHP / MySQL</button>
+    </div>
+
+    <div class="proj-grid">
+      <div class="proj-card reveal" data-cat="js">
+        <div class="proj-top"><div class="proj-icon">W</div></div>
+        <h4>Weather Forecast Application</h4>
+        <p class="desc">A real-time weather lookup tool with live forecast data and a clean, responsive interface.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">API Integration</span></div>
+        <ul class="feat-list">
+          <li>Real-time weather data</li><li>Forecast display</li><li>Responsive design</li><li>Clean user interface</li>
+        </ul>
+      </div>
+
+      <div class="proj-card reveal" data-cat="react php">
+        <div class="proj-top"><div class="proj-icon">T</div></div>
+        <h4>Task Management System</h4>
+        <p class="desc">A full-stack productivity app for tracking tasks with authenticated dashboards.</p>
+        <div class="tags"><span class="tag">React.js</span><span class="tag">PHP</span><span class="tag">MySQL</span></div>
+        <ul class="feat-list">
+          <li>User authentication</li><li>CRUD functionality</li><li>Task tracking</li><li>Dashboard management</li>
+        </ul>
+      </div>
+
+      <div class="proj-card reveal" data-cat="react js">
+        <div class="proj-top"><div class="proj-icon">P</div></div>
+        <h4>Personal Portfolio Website</h4>
+        <p class="desc">A modern personal site built to showcase projects and skills to recruiters.</p>
+        <div class="tags"><span class="tag">React.js</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+        <ul class="feat-list">
+          <li>Modern UI</li><li>Responsive layout</li><li>Project showcase</li><li>Contact integration</li>
+        </ul>
+      </div>
+
+      <div class="proj-card reveal" data-cat="wordpress">
+        <div class="proj-top"><div class="proj-icon">E</div></div>
+        <h4>E-Commerce WordPress Website</h4>
+        <p class="desc">A full online store built on WordPress with custom product and checkout flows.</p>
+        <div class="tags"><span class="tag">WordPress</span><span class="tag">WooCommerce</span><span class="tag">Elementor</span></div>
+        <ul class="feat-list">
+          <li>Product management</li><li>Shopping cart</li><li>Payment integration</li><li>Mobile-friendly design</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIC TAC TOE -->
+<section id="play">
+  <div class="wrap">
+    <div class="eyebrow">interactive demo</div>
+    <h2 class="sec-title reveal">Tic-Tac-Toe</h2>
+    <p class="sec-sub reveal">A small playable build showing clean state logic and DOM handling — take a break and play a round.</p>
+    <div class="ttt-wrap reveal">
+      <div>
+        <div class="ttt-board" id="board"></div>
+        <div class="ttt-status mono" id="tttStatus">Your turn — X</div>
+        <button class="btn btn-outline ttt-reset" id="tttReset">Restart Game</button>
+      </div>
+      <div>
+        <p style="color:#c4cad8; margin-bottom:14px;">Built with vanilla JavaScript: a 3×3 game state array, win-condition checks across rows, columns and diagonals, and a simple turn-based renderer.</p>
+        <p style="color:var(--muted); font-size:.9rem;">No frameworks, no dependencies — just clean logic, the same way I approach any UI feature.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS + WHY HIRE -->
+<section id="achievements">
+  <div class="wrap">
+    <div class="eyebrow">achievements</div>
+    <h2 class="sec-title reveal">Achievements &amp; Certifications</h2>
+    <div class="two-col" style="margin-bottom:80px;">
+      <div class="pill-card reveal"><div class="ic">✓</div><div><h5>NAVTTC CIT Certified</h5><p>Certified in Web Development under the NAVTTC CIT program.</p></div></div>
+      <div class="pill-card reveal"><div class="ic">✓</div><div><h5>Vibe Coding Certified</h5><p>Completed hands-on certification in modern, fast-paced coding practices.</p></div></div>
+      <div class="pill-card reveal"><div class="ic">✓</div><div><h5>Multiple Shipped Applications</h5><p>Successfully developed and deployed multiple web applications end-to-end.</p></div></div>
+      <div class="pill-card reveal"><div class="ic">✓</div><div><h5>Strong Engineering Foundation</h5><p>Solid grounding in software engineering principles from formal coursework.</p></div></div>
+    </div>
+
+    <div class="eyebrow">why hire me</div>
+    <h2 class="sec-title reveal">What I Bring to a Team</h2>
+    <div class="two-col">
+      <div class="pill-card reveal"><div class="ic">①</div><div><h5>Problem-Solving</h5><p>Strong analytical approach to breaking down and solving technical challenges.</p></div></div>
+      <div class="pill-card reveal"><div class="ic">②</div><div><h5>Fast Learner</h5><p>Quickly picks up new tools, frameworks and workflows on the job.</p></div></div>
+      <div class="pill-card reveal"><div class="ic">③</div><div><h5>Front-End &amp; WordPress Expertise</h5><p>Comfortable across custom React builds and CMS-driven sites.</p></div></div>
+      <div class="pill-card reveal"><div class="ic">④</div><div><h5>Clean, Maintainable Code</h5><p>Writes readable, well-structured code that's easy to hand off.</p></div></div>
+      <div class="pill-card reveal"><div class="ic">⑤</div><div><h5>Responsive Design Specialist</h5><p>Builds interfaces that work reliably across every screen size.</p></div></div>
+      <div class="pill-card reveal"><div class="ic">⑥</div><div><h5>Team Collaboration</h5><p>Experience working inside team-based development environments.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="eyebrow">contact</div>
+    <h2 class="sec-title reveal">Let's Work Together</h2>
+    <p class="sec-sub reveal">Have an internship, freelance project, or junior role in mind? I'd love to hear about it.</p>
+    <div class="contact-grid">
+      <div class="reveal">
+        <a class="contact-card" href="mailto:aminabatoolofficial007@gmail.com"><div class="ic">@</div><div><div class="l">Email</div><div class="v">aminabatoolofficial007@gmail.com</div></div></a>
+        <a class="contact-card" href="https://linkedin.com" target="_blank" rel="noopener"><div class="ic">in</div><div><div class="l">LinkedIn</div><div class="v">linkedin.com/in/aminabatool</div></div></a>
+        <a class="contact-card" href="https://github.com" target="_blank" rel="noopener"><div class="ic">gh</div><div><div class="l">GitHub</div><div class="v">github.com/aminabatool</div></div></a>
+        <a class="contact-card" href="#"><div class="ic">📍</div><div><div class="l">Location</div><div class="v">Faisalabad, Pakistan</div></div></a>
+      </div>
+      <form class="reveal" id="contactForm">
+        <div class="form-group"><label for="name">Name</label><input id="name" type="text" placeholder="Your full name" required></div>
+        <div class="form-group"><label for="email">Email</label><input id="email" type="email" placeholder="you@example.com" required></div>
+        <div class="form-group"><label for="message">Message</label><textarea id="message" placeholder="Tell me about the role or project..." required></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Message</button>
+        <div id="form-msg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brand">Amina<span style="color:var(--teal);">.</span>Batool</div>
+      <div class="socials">
+        <a href="mailto:aminabatoolofficial007@gmail.com" aria-label="Email">@</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">gh</a>
+      </div>
+    </div>
+    <div class="foot-note">© 2026 Amina Batool. Built with HTML, CSS &amp; JavaScript — designed to load fast and read clean.</div>
+  </div>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('hide'),500);
+});
+
+// Scroll progress
+window.addEventListener('scroll',()=>{
+  const h = document.documentElement;
+  const pct = (h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progress').style.width = pct+'%';
+});
+
+// Mobile menu
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobile-menu');
+menuBtn.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileMenu.classList.remove('open')));
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.15});
+revealEls.forEach(el=>io.observe(el));
+
+// Animated skill bars
+function buildSkills(){
+  document.querySelectorAll('[data-skills]').forEach(container=>{
+    const skills = JSON.parse(container.getAttribute('data-skills'));
+    skills.forEach(([name,pct])=>{
+      const row = document.createElement('div'); row.className='skill-row';
+      row.innerHTML = `<div class="top"><span>${name}</span><span class="pct">${pct}%</span></div><div class="track"><div class="fill" data-pct="${pct}"></div></div>`;
+      container.appendChild(row);
+    });
+  });
+}
+buildSkills();
+const skillIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.fill').forEach(f=>{ f.style.width = f.getAttribute('data-pct')+'%'; });
+      skillIO.unobserve(e.target);
+    }
+  });
+},{threshold:.2});
+document.querySelectorAll('.skill-card').forEach(c=>skillIO.observe(c));
+
+// Project filter
+const chips = document.querySelectorAll('.chip');
+const cards = document.querySelectorAll('.proj-card');
+chips.forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    chips.forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    const f = chip.getAttribute('data-filter');
+    cards.forEach(card=>{
+      const cats = card.getAttribute('data-cat');
+      card.classList.toggle('hidden', f!=='all' && !cats.includes(f));
+    });
+  });
+});
+
+// Typing code animation in hero
+const codeLines = [
+'<span class="k">const</span> developer <span class="p">=</span> {',
+'  name: <span class="s">"Amina Batool"</span>,',
+'  role: <span class="s">"Front-End Developer"</span>,',
+'  stack: [<span class="s">"React"</span>, <span class="s">"PHP"</span>, <span class="s">"WordPress"</span>],',
+'  location: <span class="s">"Faisalabad, PK"</span>,',
+'',
+'  <span class="f">buildExperience</span>() {',
+'    <span class="k">return</span> <span class="s">"clean, fast, responsive UI"</span>;',
+'  }',
+'};',
+'',
+'<span class="c">// open to internships & freelance work</span>'
+];
+const typeEl = document.getElementById('typecode');
+let li=0, ci=0, out='';
+function typeStep(){
+  if(li>=codeLines.length){ typeEl.innerHTML = out; return; }
+  const line = codeLines[li];
+  // type raw text char by char but render html tags whole when matched
+  if(ci < line.length){
+    // detect tag jump
+    if(line[ci] === '<'){
+      const close = line.indexOf('>',ci);
+      out += line.slice(ci, close+1);
+      ci = close+1;
+    } else {
+      out += line[ci]; ci++;
+    }
+    typeEl.innerHTML = out + '<span class="type-cursor"></span>';
+    setTimeout(typeStep, 14);
+  } else {
+    out += '\n'; li++; ci=0;
+    setTimeout(typeStep, 60);
+  }
+}
+setTimeout(typeStep, 700);
+
+// Tic Tac Toe
+(function(){
+  const boardEl = document.getElementById('board');
+  const statusEl = document.getElementById('tttStatus');
+  const resetBtn = document.getElementById('tttReset');
+  let board, turn, over;
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+  function init(){
+    board = Array(9).fill(null); turn='X'; over=false;
+    statusEl.textContent = 'Your turn — X';
+    render();
+  }
+  function render(){
+    boardEl.innerHTML='';
+    board.forEach((v,i)=>{
+      const c = document.createElement('div');
+      c.className = 'cell'+(v? ' '+v.toLowerCase():'');
+      c.textContent = v || '';
+      c.addEventListener('click', ()=>play(i));
+      boardEl.appendChild(c);
+    });
+  }
+  function play(i){
+    if(over || board[i]) return;
+    board[i]=turn;
+    const w = checkWin();
+    if(w){ statusEl.textContent = `Player ${turn} wins! 🎉`; over=true; render(); return; }
+    if(board.every(c=>c)){ statusEl.textContent = "It's a draw!"; over=true; render(); return; }
+    turn = turn==='X' ? 'O':'X';
+    statusEl.textContent = `Your turn — ${turn}`;
+    render();
+  }
+  function checkWin(){
+    return wins.some(([a,b,c])=> board[a] && board[a]===board[b] && board[b]===board[c]);
+  }
+  resetBtn.addEventListener('click', init);
+  init();
+})();
+
+// Contact form (front-end only demo)
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  document.getElementById('form-msg').textContent = "Thanks! Your message has been noted — I'll reply by email shortly.";
+  this.reset();
+});
+</script>
+</body>
+</html>
